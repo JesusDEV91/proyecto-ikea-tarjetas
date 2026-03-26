@@ -1,0 +1,25 @@
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb_ikea_poc
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=password123
+
+
+  app-ikea:
+    build: .
+    container_name: app_ikea_locator
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html  
+    depends_on:
+      - mongodb
+
+volumes:
+  mongo_data:
